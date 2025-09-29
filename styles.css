@@ -1,0 +1,142 @@
+/* CREATED BY VIVIAN SALAS */
+
+/* CSS RESET */
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+body {
+	line-height: 1;
+}
+ol, ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+/* ROOT */
+:root{
+  /* color */
+  --blue: #063C6A;
+  --grey: #BDC3C7;
+  --white: #FFFFFF;
+  --teal: #16A085;
+}
+
+/* Body */
+body{
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+}
+
+/* Navbar */
+nav{
+  background: var(--grey);
+  position: sticky;
+  padding-right: 15px;
+  padding-left: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+nav ul{
+  display: flex;
+  gap: 30px;
+}
+
+nav img{
+  height: 80px;
+}
+
+nav a{
+  text-decoration: none;
+  color: var(--blue);
+  font-family: lato;
+}
+
+li{
+  list-style: none;
+  display: inline-block;
+}
+
+/* Hero Image */
+.hero-image{
+  background-image: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url("images/hero-image.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-text{
+  text-align: center;
+  color: var(--white);
+}
+
+.hero-text h1{
+  font-family: Italiana;
+  font-size: 100px;
+}
+
+.hero-text p{
+  font-family: Italiana;
+  font-size: 50px;
+  margin-bottom: 50px;
+}
+
+.hero-btn{
+  text-decoration: none;
+  color: var(--white);
+  background: var(--teal);
+  padding: 15px 30px;
+  border-radius: 5px;
+  font-family: lato;
+  font-weight: bold;
+}
+
+.hero-btn:hover{
+  background: var(--white);
+  transition: 0.3s;
+  color: var(--blue);
+}
