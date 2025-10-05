@@ -59,19 +59,52 @@ table {
   --teal: #16A085;
 }
 
+.darkmode{
+  --blue: #FFFFFF; /* changed from blue to white*/
+  --grey: #676A6D; /* changed from grey to dark grey*/
+  --white: #063C6A; /* changed from white to blue*/
+  --teal: #16A085; /* kept teal the same */
+}
+
 /* Body */
 body{
   margin: 0;
   padding: 0;
   height: 100vh;
+  background-color: var(--white);
+}
+
+/* Header */
+header {
+  /* T0 DO: change this if it messes with the navigation */
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Headings */
+h2{
+  font-family: Italiana;
+  font-size: 40px;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 40px;
+}
+
+h3{
+  font-family: Italiana;
+  font-size: 30px;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 10px;
 }
 
 /* Navbar */
 nav{
   background: var(--grey);
-  position: sticky;
-  padding-right: 15px;
   padding-left: 150px;
+  padding-right: 80px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -80,6 +113,7 @@ nav{
 nav ul{
   display: flex;
   gap: 30px;
+  padding-right: 150px;
 }
 
 nav img{
@@ -97,6 +131,32 @@ li{
   display: inline-block;
 }
 
+/* toggle day/night */
+#theme-switch{
+  height: 50px;
+  width: 50px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--grey);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+}
+
+#theme-switch svg:last-child{
+  display: none;
+}
+
+.darkmode #theme-switch svg:first-child{
+  display: none;
+}
+
+.darkmode #theme-switch svg:last-child{
+  display: block;
+}
 /* Hero Image */
 .hero-image{
   background-image: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url("images/hero-image.png");
@@ -139,4 +199,284 @@ li{
   background: var(--white);
   transition: 0.3s;
   color: var(--blue);
+}
+
+/* Services */
+#services{
+  padding: 80px 150px;
+  text-align: center;
+  color: var(--blue);
+}
+
+#services h2{
+  margin-bottom: 30px;
+}
+
+.service-content{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+#services img{
+  height: 300px;
+  flex-shrink: 0;
+}
+
+.service-buttons{
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.service-buttons a{
+  padding: 10px 20px;
+  text-decoration: none;
+  background-color: var(--teal);
+  color: var(--white);
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.service-buttons a:hover{
+  background-color: var(--white);
+  color: var(--blue);
+  transition: 0.3s;
+  border: 3px solid var(--blue);
+}
+
+#services p{
+  font-family: lato;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+/* Game Section */
+#game {
+  padding: 80px 150px;
+  color: var(--blue);
+}
+
+#game h2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.game-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.game-left {
+  flex: 1;
+  max-width: 400px;
+}
+
+.game-left p {
+  margin-bottom: 15px;
+}
+
+#user-input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 2px solid var(--blue);
+  border-radius: 6px;
+}
+
+#guess-btn {
+  display: block;
+  width: 107%;
+  padding: 12px;
+  background: var(--teal);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+#guess-btn:hover {
+  background: var(--white);
+  color: var(--blue);
+  border: 3px solid var(--blue);
+  transition: 0.3s;
+}
+
+.guess-results {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.user-guess, .winning-number {
+  text-align: center;
+}
+
+.result-message {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.game-right {
+  flex: 1;
+}
+
+.game-right h3 {
+  margin-bottom: 15px;
+}
+
+#game p{
+  font-family: lato;
+  font-size: 18px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Contact Section */
+#contact {
+  color: #fff;
+  text-align: center;
+}
+
+/* Background image container */
+.contact-image {
+  background-image: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)), url("images/contact.jpeg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 5rem 2rem;
+}
+
+.contact-image form {
+  background: rgba(255, 255, 255, 0.3);
+  padding: 30px 80px 100px;
+  max-width: 500px;
+  width: 100%;
+  text-align: left;
+}
+
+.contact-image span {
+  color: red;
+}
+
+.contact-image h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #fff;
+}
+
+.contact-image label {
+  display: block;
+  margin: 0.5rem 0 0.3rem;
+  font-weight: bold;
+}
+
+.contact-image input,
+.contact-image textarea {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: none;
+  border-radius: 2px;
+  font-size: 1rem;
+}
+
+.contact-image fieldset{
+  border: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+
+.contact-image legend {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.contact-image fieldset label {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 1.5rem; 
+  font-weight: normal;
+}
+
+.contact-image fieldset input[type="radio"] {
+  margin-right: 0.5rem;
+  accent-color: black;
+}
+
+.contact-image button {
+  background: var(--white);
+  color: var(--blue);
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 1px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.contact-image button:hover {
+  background: var(--blue);
+  color: var(--white);
+}
+
+/* Footer */
+footer{
+  background: var(--grey);
+  color: var(--blue);
+  text-align: center;
+  padding: 60px 0;
+  font-family: lato;
+}
+
+.footer-content{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 80px;
+}
+
+footer section h2{
+  font-family: lato;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: -30px;
+}
+
+footer section p{
+  display: flex;
+  justify-content: flex-start;
+  font-weight: 275;
+  font-size: 20px;
+}
+
+.copyright{
+  margin-top: 80px;
+  font-size: 20px;
+}
+
+.copyright p:nth-of-type(1){
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.copyright p:nth-of-type(2){
+  font-weight: lighter;
 }
