@@ -74,9 +74,12 @@ body{
   background-color: var(--white);
 }
 
+header, main, footer{
+  max-width: 1280px;
+}
+
 /* Header */
 header {
-  /* T0 DO: change this if it messes with the navigation */
   position: fixed;
   width: 100%;
   top: 0;
@@ -144,6 +147,7 @@ li{
   position: fixed;
   top: 20px;
   right: 20px;
+  margin-right: 30px;
 }
 
 #theme-switch svg:last-child{
@@ -163,7 +167,7 @@ li{
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  height: 60vh;
+  height: 70vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -171,12 +175,25 @@ li{
 
 .hero-text{
   text-align: center;
-  color: var(--white);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-text small {
+  font-size: 18px;
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+  line-height: 1.5;
+  display: block;
+  text-align: center;
 }
 
 .hero-text h1{
   font-family: Italiana;
   font-size: 100px;
+  margin-top: 50px;
 }
 
 .hero-text p{
@@ -201,7 +218,7 @@ li{
   color: var(--blue);
 }
 
-/* Services */
+/* Services Section */
 #services{
   padding: 80px 150px;
   text-align: center;

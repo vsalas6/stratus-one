@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stratus One</title>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Metamorphous&family=Molle&family=Montserrat&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Metamorphous&family=Molle&family=Montserrat&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <!-- CSS Link -->
-  <link rel="stylesheet" href="styles.css">
-  <!-- JavaScript Link -->
-   <script src="script.js" defer></script>
-</head>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stratus One</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Metamorphous&family=Molle&family=Montserrat&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Metamorphous&family=Molle&family=Montserrat&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- JavaScript Link -->
+    <script src="script.js" defer></script>
+  </head>
   <body>
     <header>
+      <!-- NAVBAR -->
       <nav>
         <img src="images/stratus_one_logo.png" alt="stratus one logo">
         <ul>
@@ -32,10 +33,12 @@
       </nav>
     </header>
     <main>
+      <!-- Hero Image -->
       <div class="hero-image">
         <div class="hero-text">
           <h1>Stratus One</h1>
           <p>Where Innovation Takes Off</p>
+          <small>Stratus One is an innovative airline company with a passion to redefine the travel experience through comfort and efficiency. We connect travelers to destinations around the globe with care and loyalty.</small>
           <a href="#" class="hero-btn">Book With Us Today!</a>
         </div>
       </div>
@@ -46,8 +49,8 @@
         <div class="service-content">
           <img id="service-image" src="images/economy.png" alt="economy class passengers">
           <div class="service-text">
-          <h3 id="service-heading">Smart Travel Comfortable Savings</h3>
-          <p id="service-description">Economy Class offers travelers a reliable and budget friendly option without having to give up comfort, making it the most reasonable way to fly. Designed with efficiency in mind, it provides all the essentials you need to land to your destination, including standard seats, entertainment, and complimentary refreshments on certain routes. This class is ideal for those who find the importance in affordability while still enjoying a safe and pleasant trip. This can be for traveling for work, school, or pleasure. The economy class ensures you can make it to your destination comfortably all without splurging. This is a smart choice for all kinds of people looking to discover the world at a reasonable cost.</p>
+            <h3 id="service-heading">Smart Travel Comfortable Savings</h3>
+            <p id="service-description">Economy Class offers travelers a reliable and budget friendly option without having to give up comfort, making it the most reasonable way to fly. Designed with efficiency in mind, it provides all the essentials you need to land to your destination, including standard seats, entertainment, and complimentary refreshments on certain routes. This class is ideal for those who find the importance in affordability while still enjoying a safe and pleasant trip. This can be for traveling for work, school, or pleasure. The economy class ensures you can make it to your destination comfortably all without splurging. This is a smart choice for all kinds of people looking to discover the world at a reasonable cost.</p>
           </div>
         </div>
         <div class="service-buttons">
@@ -59,43 +62,43 @@
 
       <!-- Game Section -->
       <section id="game">
-      <h2>Guessing Game</h2>
-
-      <div class="game-content">
-        <!-- Left side -->
-        <div class="game-left">
-          <p>Enter a Number Between 1 and 10. If your number matches the winning number, you win!</p>
-          <input type="number" id="user-input" min="1" max="10" placeholder="Enter your guess">
-          <button id="guess-btn">Play Now!</button>
-
-          <div class="guess-results">
-            <div class="user-guess">
-              <p>5</p>
-              <p>Your Guess</p>
+        <h2>Guessing Game</h2>
+        <div class="game-content">
+          <!-- Left side -->
+          <div class="game-left">
+            <p>Enter a Number Between 1 and 10. If your number matches the winning number, you win!</p>
+            <form id="game-form">
+              <label for="user-input">Your Guess:</label>
+              <input type="number" id="user-input" min="1" max="10">
+              <button id="guess-btn">Play Now!</button>
+            </form>
+            <div class="guess-results">
+              <div class="user-guess">
+                <p>5</p>
+                <p>Your Guess</p>
+              </div>
+              <div class="winning-number">
+                <p>10</p>
+                <p>Winning Number</p>
+              </div>
             </div>
-            <div class="winning-number">
-              <p>10</p>
-              <p>Winning Number</p>
+
+            <div class="result-message">
+              <p>You Lost</p>
             </div>
           </div>
-
-          <div class="result-message">
-            <p>You Lost</p>
+          <!-- Right side -->
+          <div class="game-right">
+            <h3>Win $100 off Your Next Flight!</h3>
+            <p>
+              The Guess and Fly Contest gives travelers a chance to start their journey by saving. 
+              For this game, enter a number between 1 and 10, and if your guess matches the winning 
+              number, you receive $100 off your next flight. It's quick, fun, and could make your 
+              next adventure more affordable. See if you are lucky today!
+            </p>
           </div>
         </div>
-
-        <!-- Right side -->
-        <div class="game-right">
-          <h3>Win $100 off Your Next Flight!</h3>
-          <p>
-            The Guess and Fly Contest gives travelers a chance to start their journey by saving. 
-            For this game, enter a number between 1 and 10, and if your guess matches the winning 
-            number, you receive $100 off your next flight. It's quick, fun, and could make your 
-            next adventure more affordable. See if you are lucky today!
-          </p>
-        </div>
-      </div>
-    </section>
+      </section>
 
       <!-- Contact Section -->
       <section id="contact">
@@ -104,11 +107,11 @@
           <form action="#">
             <!-- First Name -->
             <label for="firstname">First Name <span>*</span></label>
-            <input type="text" id="firstname" name="firstname" placeholder="First Name" required>
+            <input type="text" id="firstname" name="firstname" required>
 
             <!-- Last Name -->
             <label for="lastname">Last Name <span>*</span></label>
-            <input type="text" id="lastname" name="lastname" placeholder="Last Name" required>
+            <input type="text" id="lastname" name="lastname" required>
 
             <!-- Preferred Method of Contact -->
             <fieldset>
@@ -122,15 +125,15 @@
             </fieldset>
 
             <!-- Email -->
-            <label for="email">Email <span>*</span></label>
-            <input type="email" id="email" name="email" placeholder="Your Email" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
 
-            <label for="phone">Phone <span>*</span></label>
-            <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required>
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" required>
 
             <!-- Comments -->
             <label for="message">Comments <span>*</span></label>
-            <textarea id="message" name="message" rows="4" placeholder="Your Message" required></textarea>
+            <textarea id="message" name="message" rows="4" required></textarea>
             <!-- TO DO: once submitted, it needs to alert their information to the user  -->
             <button type="submit">Submit</button>
           </form>
@@ -139,7 +142,7 @@
     </main>
     <footer>
       <div class="footer-content">
-        <!-- contact -->
+        <!-- Contact -->
         <section id="contact-footer">
           <h2>Contact Us</h2>
           <p>123 West Avenue</p>
@@ -148,7 +151,7 @@
           <p>StratusOne@example.com</p>
         </section>
 
-        <!-- about -->
+        <!-- About -->
         <section id="about-footer">
           <h2>About</h2>
           <p>Our Story</p>
@@ -156,7 +159,7 @@
           <p>Press</p>
         </section>
 
-        <!-- links -->
+        <!-- Links -->
         <section id="links-footer">
           <h2>Links</h2>
           <p>FAQ</p>
@@ -164,7 +167,7 @@
           <p>Terms of Service</p>
         </section>
 
-        <!-- follow us -->
+        <!-- Follow us -->
         <section id="follow-footer">
           <h2>Follow Us</h2>
           <div class="social-icons">

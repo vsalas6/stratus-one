@@ -1,5 +1,7 @@
 "use strict";
 
+// Dark Mode/Light Mode Switch
+// Uses switch to see if it is clicked to change colors of background and buttons
 let darkmode = localStorage.getItem("darkmode");
 const themeSwitch = document.getElementById("theme-switch");
 
@@ -21,6 +23,7 @@ themeSwitch.addEventListener("click", () => {
 })
 
 // Service Buttons
+// Changes the service information based on the button the user clicks
 const serviceTitle = document.getElementById("service-title");
 const serviceImage = document.getElementById("service-image");
 const serviceHeading = document.getElementById("service-heading");
@@ -37,6 +40,7 @@ function updateService(title, imageSrc, heading, description) {
   serviceDescription.textContent = description;
 }
 
+// economy class
 economyBtn.addEventListener("click", (e) => {
   e.preventDefault();
   updateService(
@@ -47,6 +51,7 @@ economyBtn.addEventListener("click", (e) => {
   );
 });
 
+// business class
 businessBtn.addEventListener("click", (e) => {
   e.preventDefault();
   updateService(
@@ -57,6 +62,7 @@ businessBtn.addEventListener("click", (e) => {
   );
 });
 
+// first class
 firstClassBtn.addEventListener("click", (e) => {
   e.preventDefault();
   updateService(
@@ -74,19 +80,22 @@ const userGuessDisplay = document.querySelector(".user-guess p");
 const winningNumberDisplay = document.querySelector(".winning-number p");
 const resultMessage = document.querySelector(".result-message p");
 
+// function that checks if value is between 1 and 10 and uses a random number to check if the user wins to display something, if the user loses, it displays other text
 guessBtn.addEventListener("click", function() {
   const userGuess = Number(userInput.value);
-
+  //makes user put a number from 1-10
   if (userGuess < 1 || userGuess > 10 || isNaN(userGuess)) {
     resultMessage.textContent = "Please enter a valid number between 1 and 10.";
     return;
   }
 
+  // chooses a random number between 1 and 10
   const winningNumber = Math.floor(Math.random() * 10) + 1;
 
   userGuessDisplay.textContent = userGuess;
   winningNumberDisplay.textContent = winningNumber;
 
+  // checks to see if users number matches the random number and displays text based on whether they win or not
   if (userGuess === winningNumber) {
     resultMessage.textContent = "🎉 You Win! You get $100 off your next flight!";
   } else {
@@ -94,4 +103,59 @@ guessBtn.addEventListener("click", function() {
   }
 
   userInput.value = "";
+});
+
+//prevent from going to top
+const form = document.getElementById("game-form");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault(); 
+});
+
+//Form
+// sets variables to the answers the user inputs
+const contactRadios = document.querySelectorAll('input[name="contact-method"]');
+const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
+
+emailInput.required = false;
+phoneInput.required = false;
+
+// checks to see if the user chooses phone or email and requires them to input whichever one they chose/preferred
+contactRadios.forEach(radio => {
+  radio.addEventListener("change", () =>{
+    if (radio.value === "email") {
+      emailInput.required = true;
+      phoneInput.required = false;
+    }
+    else if(radio.value === "phone") {
+      phoneInput.required = true;
+      emailInput.required = false;
+    }
+  });
+});
+
+//Submit Form
+const contactForm = document.querySelector("#contact form");
+contactForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const firstName = document.getElementById("firstname").value.trim();
+  const lastName = document.getElementById("lastname").value.trim();
+  const contactMethod = document.querySelector('input[name="contact-method"]:checked')?.value;
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  const userInfo = {
+    firstName: firstName,
+    lastName: lastName,
+    preferredContact: contactMethod,
+    email: email,
+    phone: phone,
+    message: message
+  };
+
+  // alerts the information to the user
+  alert(`Hello, ${userInfo.firstName}!\nHere is your information:\nFirst Name: ${userInfo.firstName}\nLast Name: ${userInfo.lastName}\nYour Preferred Method of Contact: ${userInfo.preferredContact}\nEmail: ${userInfo.email}\nPhone: ${userInfo.phone}\nMessage: ${userInfo.message}`);
 });
